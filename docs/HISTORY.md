@@ -4124,3 +4124,5 @@ years.", `src/core/release/core/23-ui-e.js`); the bar is unchanged and the page 
 per-person lines are owed to wave 5's declutter (docs/PROGRESS.md). The timing tests red on one of the two runs of the
 same commit (s1Cost 1.019 ms against 1, scaleTiming, nyOneRedraw, d9OneMap on one shard 0) passed on the other run: the
 runner, per ardan-integration §4; s1Cost was 1.052 before wave 1 and stays watched.
+Evidence (L-019's gate): the whole quick tier run locally on the merged trunk 9306c637 (four workers, 76 minutes): 974 of
+976 passed, the two failures being exactly bfYouAndSides and b5Budget, which pass on 0a343767's build.
