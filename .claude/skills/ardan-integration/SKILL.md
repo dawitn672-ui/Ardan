@@ -57,7 +57,10 @@ shared CPU (timing tests) the bottleneck. Don't start a timing-sensitive job (sp
 3. Re-run the tests the builder named plus `uiSmoke`, `renderRng`, `replayWithRender`, `v2svRoundTrip` on a fresh private
    build of the merged trunk, and `node --test tests/v2/*.test.js`, `tools/lint-stages.mjs`, `tools/lint-reasons.mjs`,
    `node tools/version.mjs check`, `node tools/lint-docs-index.mjs`. Two merged branches can break each other while each
-   passed alone.
+   passed alone, so **before a wave batch is pushed, run the whole check tier locally** on the merged trunk
+   (`node tests/run.mjs <build> --workers=4`, about an hour) plus the long-tier tests of every suite a branch touched; push
+   on zero failures or name each remaining one in the commit message (L-019). When a branch changes a rule (a race no
+   longer playable, a word retired), grep the tests and events for the old rule before merging it.
 4. A wave of several branches goes out as one batch: one commit whose message ends `[full ci]`, so both tiers run.
 
 ## 3. Read CI
