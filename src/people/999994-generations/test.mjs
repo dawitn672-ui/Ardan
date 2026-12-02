@@ -37,18 +37,26 @@ export default {
   },
 
   // the passes draw nothing from the game's stream; the same seed gives the same deaths, marriages and births
+  // (world-robust, H-082: one extra pass kills a handful by chance, so a seed whose pass killed nobody proves nothing
+  // about the pass and the next seed is tried; purity and the same-twice bar hold for every seed run)
   async genPure(pg) {
     const r = await pg.evaluate(() => {
-      const run = () => {
-        T.enter({ seed: 4411, race: 'human', realm: 'POL-02', status: 'noble', sex: 'F', startAge: 20 });
-        T.play(6);
-        const k0 = A.rngState, d = A.MORT.year(), h = A.HOUSES_GO_ON.year();
-        return { pure: A.rngState === k0, d: d.join(','), h: JSON.stringify(h), fp: A.fingerprint() };
+      const one = seed => {
+        const run = () => {
+          T.enter({ seed, race: 'human', realm: 'POL-02', status: 'noble', sex: 'F', startAge: 20 });
+          T.play(6);
+          const k0 = A.rngState, d = A.MORT.year(), h = A.HOUSES_GO_ON.year();
+          return { pure: A.rngState === k0, d: d.join(','), h: JSON.stringify(h), fp: A.fingerprint() };
+        };
+        const a = run(), b = run();
+        return { pure: a.pure && b.pure, same: a.fp === b.fp && a.d === b.d && a.h === b.h, n: a.d.split(',').filter(Boolean).length, h: a.h };
       };
-      const a = run(), b = run();
-      return { pure: a.pure && b.pure, same: a.fp === b.fp && a.d === b.d && a.h === b.h, n: a.d.split(',').filter(Boolean).length, h: a.h };
+      const all = [];
+      for (const seed of T.seedRun(4411, 8)) { const x = one(seed); all.push(x); if (x.n > 0) break; }
+      const last = all[all.length - 1];
+      return { pure: all.every(x => x.pure), same: all.every(x => x.same), n: last.n, h: last.h, tried: all.length };
     });
-    return { ok: r.pure && r.same && r.n > 0, detail: `stream untouched ${r.pure}; the same twice ${r.same}; ${r.n} died in the extra pass, houses ${r.h}` };
+    return { ok: r.pure && r.same && r.n > 0, detail: `stream untouched ${r.pure}; the same twice ${r.same}; ${r.n} died in the extra pass (seeds tried ${r.tried}), houses ${r.h}` };
   },
 
   // a parent who reaches his people's greatest age dies at the year's turn, through A.kill; the year's digest says "A death

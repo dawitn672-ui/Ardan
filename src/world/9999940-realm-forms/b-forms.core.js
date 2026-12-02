@@ -97,6 +97,14 @@
     return n;
   };
   RF.lastCarry = 0;
+  // carried on the migrate, before the v2 save steps run: a step that reads a realm's kind (the knights of 9999978-standing)
+  // must read the new one, or upgrading the upgraded state would move it (D-216)
+  const mig = A.migrate;
+  if (typeof mig === 'function') A.migrate = function (S) {
+    const r = mig.apply(this, arguments);
+    try { RF.carry(r || S); } catch (e) { console.error('realm-forms carry', e); }
+    return r;
+  };
   const des = A.deserialize;
   if (typeof des === 'function') A.deserialize = function () {
     const r = des.apply(this, arguments);
