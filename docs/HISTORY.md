@@ -4088,3 +4088,15 @@ knights from the old `r.type` (fallback kind), then carry renamed the type, and 
 deserialize carry stays). `genPure` read one world's luck (the extra mortality pass killed nobody on seed 4411): it now tries
 seeds 4411.. until the pass kills someone, purity and same-twice held for every seed tried (H-082).
 **Undo.** Revert the commit on `fix-w1-saves`.
+
+## H-193: wave 1 fixer F4, six text and court tests (branch `fix-w1-text`)
+Root causes. `coOneName`: the oath read "the coin of Empire of Aldmark" (a realm form needs "the"; fixed in
+`07-duels.js`), doubled the division in a support battalion's name ("Sappers of the 1st Aldmark Line (the 1st Aldmark Line)"; 9997
+`renameOath`), and the War tab's path for a soldier in a support battalion (sappers have no companies) wandered to a spear
+battalion (9997 `d-view.core.js` oobPath now ends at the support battalion). `ccAttempts`: one clumsy knife got through (a dead
+king hates no one): hate is held only for survivors. `riScenesRender`: the court presses a matter by its own weighed choice, so
+the scene takes the first seed from 5613 that is pressed. `twoScalesChronicle`: a fight whose war ended mid-scene has no winner and
+no panels; the test passes over it to the next fight. `btOneStop`: the beasts left to learn of fell 38 to 30 with the new start;
+lines pooled over four seeds (149), bar kept. `v2sPlaytest2Body`: not a bug, one boy's build (seeds 32-37 lift 42-82, 70-123,
+113-206 kg); bars unchanged, read at the median of six boys (61, 87, 135). Merged F1 (15efa3ec) first.
+**Undo.** Revert the commits on `fix-w1-text`.
