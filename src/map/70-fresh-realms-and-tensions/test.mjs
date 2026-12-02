@@ -68,7 +68,10 @@ export default {
         // treasuries and incomes are shared out, not made
         for (const pid of new Set(F.map(r => r.fresh.from))) {
           const kids = F.filter(r => r.fresh.from === pid), p = A.realm(pid);
-          const tre = p.treasury + kids.reduce((a, r) => a + r.treasury, 0);
+          // a breakaway that starts at war calls its lords up (order 99's larger realms): a lord who sends coin for his men
+          // pays scutage into the crown's chest (b-summons CM.apply), rents that are not the split's to share out
+          const scutage = (S.musters || []).filter(m => m.r === pid || kids.some(k => k.id === m.r)).reduce((a, m) => a + (m.e || []).reduce((b, e) => b + (e.a === 'coin' ? e.c || 0 : 0), 0), 0);
+          const tre = p.treasury + kids.reduce((a, r) => a + r.treasury, 0) - scutage;
           const inc = A.realmProvs(pid).reduce((a, P) => a + P.pop, 0) / before[pid].pop * before[pid].inc + kids.reduce((a, r) => a + r.baseIncome, 0);
           sumN++;
           if (Math.abs(tre - before[pid].tre) <= 2 && Math.abs(inc / before[pid].inc - 1) < 0.12) sumOk++;
