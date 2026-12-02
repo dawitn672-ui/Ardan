@@ -5,6 +5,8 @@ What changed for the player, in plain words, one section per version (newest fir
 
 ## Unreleased
 
+## v2.1.0-alpha.21 (2026-12-02 06:16 ET) · Order 100 wave 1 (orders 98, 99): one rarity ladder; Primordials Noir, Red, Blanc; Vaskareth the storm ancient; demons by rank in Hell, orcs demonic and not playable; 'Legend' only for the 800-1000 beings; the Sword Saint in the lore; kings' personal levels; NPCs grow at their posts; 34 realms in five forms; the council's rows two lines
+
 - **The mythical few, and the Dragon Slayer.** The three Primordials, the Dragon King and the Sword Saint now hold
   mythical titles, and their own arts are mythical; every other legend's, and the ancient dragons' and demons', are
   legendary. A great being's profile says so beside its skills. Wyrm-Slayer is now the **Dragon Slayer**; whoever held it
@@ -89,7 +91,6 @@ What changed for the player, in plain words, one section per version (newest fir
   level, class, skills, arts, titles, arms, temper, home and story. You read only what you would know: a name you have
   heard, the arts and arms of those you have met, and what drives them only once you are close or have learned it.
   Demons whose names have not reached you are only a count.
-
 - **Breakthroughs, and many more classes.** Every hundredth level is now a breakthrough: your body takes new points,
   and a skill can jump a whole rank when you are ready for it (enough talent, the deeds it asks, most of what it
   teaches already understood). Then the road divides: take a class or keep to your road. There are now over a hundred
@@ -110,7 +111,6 @@ What changed for the player, in plain words, one section per version (newest fir
   Saint, and while the old Saint lives, nobody else is. Other people take their classes for their own reasons. The
   legends can grow stronger too, but for them a level is the work of ages. Saved games load as they were: anyone
   already past a hundred carries the class his life gives him, with nothing paid for it.
-
 - **A much taller ladder.** Every level is stretched. An ordinary grown person now stands about 35 (most between 20 and
   50), a soldier 80 to 180, a knight 230 to 299 and more than an ordinary knight past that, a kingdom's elite 300 to 420,
   and only a handful of the continent's strongest between 500 and 700. A grown dragon is about 700, a great demon about
