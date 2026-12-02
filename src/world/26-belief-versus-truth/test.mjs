@@ -142,13 +142,18 @@ export default {
   async btOneStop(pg) {
     const r = await pg.evaluate(() => {
       // v2: no lands:'great' (the Far Lands are out of the build, docs/v2/LANES.md): every world is the generated continent; POL-46 was a Far Lands realm: the seed now places this life in a continent realm (POL-19)
-      A.newGame({ seed: 2601, race: 'human', realm: 'POL-46', status: 'peasant', sex: 'F', startAge: 30 });
-      const pc = A.pc(), out = [];
-      for (const c of LORE.creatures.slice(0, 400)) {
-        if (A.BT.level(pc, c.id) !== 0) continue;
-        A.BT.learn(pc, c.id, 1, 'So that is what they call it:');
-        const L = A.S.log[A.S.log.length - 1], t = L && L.lines ? L.lines.map(l => l[0]).join(' ') : JSON.stringify(L);
-        out.push(t);
+      // H-193: how many beasts a life has still to learn of depends on where the world placed it (38 in the old
+      // world, 30 once the 34 realms moved the start), so the lines are pooled over four seeds, the bar kept at 30
+      const out = [];
+      for (const seed of [2601, 2602, 2603, 2604]) {
+        A.newGame({ seed, race: 'human', realm: 'POL-46', status: 'peasant', sex: 'F', startAge: 30 });
+        const pc = A.pc();
+        for (const c of LORE.creatures.slice(0, 400)) {
+          if (A.BT.level(pc, c.id) !== 0) continue;
+          A.BT.learn(pc, c.id, 1, 'So that is what they call it:');
+          const L = A.S.log[A.S.log.length - 1], t = L && L.lines ? L.lines.map(l => l[0]).join(' ') : JSON.stringify(L);
+          out.push(t);
+        }
       }
       return { n: out.length, far: !!A.FAR, bad: out.filter(t => /[^.]\.\.(?!\.)|…\./.test(t)).slice(0, 3) };
     });

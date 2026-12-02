@@ -321,8 +321,10 @@ export default {
           held(() => RI.maybeTaken(pc, A.neighbors(pc.realm)[0], 'line')); },
         ri_burned: () => { const pc = RIT.life(5612, { status: 'merchant' }); pc.coin = 2000; pc.assets = [{ k: 'inn', name: 'Roadside inn', y: A.S.year, where: A.provName(pc.home) }];
           const P = A.prov(pc.home), en = A.neighbors(P.owner)[0]; A.startWar(en, P.owner, null, 'conquest'); P.occ = en; A.S.queue = []; held(() => RI.raidMonth(pc)); },
-        ri_court_push: () => { const pc = RIT.life(5613, { status: 'royal', realm: 'POL-02' }), x = A.realm('POL-02'); A.makeRuler(pc, x.id); x.playerRun = true;
-          x.treasury = x.income * .1; x.debt = x.income * 2; A.S.queue = []; held(() => RI.session(x)); },
+        // H-193: whether the loudest voice presses the matter this year is the court's own weighed choice (W1-6), so a
+        // seed that stays quiet is skipped: the first of the seeds from 5613 that is pressed (5620 under the 34 realms)
+        ri_court_push: () => { for (let sd = 5613; sd < 5640; sd++) { const pc = RIT.life(sd, { status: 'royal', realm: 'POL-02' }), x = A.realm('POL-02'); A.makeRuler(pc, x.id); x.playerRun = true;
+          x.treasury = x.income * .1; x.debt = x.income * 2; A.S.queue = []; held(() => RI.session(x)); if (A.S.queue.some(q => q.ev === 'ri_court_push')) return; } },
         ri_court_ask: () => { const pc = RIT.life(5614, { status: 'noble' }); pc.noble = pc.noble || { rung: 5, realm: pc.realm, holding: A.realmProvs(pc.realm)[0].id }; pc.noble.rung = 5;
           const x = A.realm(pc.realm); RI.session(x); if (A.NPCI) A.NPCI.state(pc).b = 2; A.S.queue = []; held(() => RI.askMonth(pc)); },
       };

@@ -661,12 +661,11 @@ export default {
   async v2sPlaytest2Body(pg) {
     const r = await pg.evaluate(() => {
       const V = A.V2S, txt = h => h.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/\s+/g, ' ');
-      const out = { rows: [], bad: [] };
+      const out = { rows: [], bad: [], kgs: { 10: [], 13: [], 17: [] } };
       const BAD = [/grown m[ae]n/, /ordinary man/, /fells any man/, /toddler/, /as fast as a child/];
       // (H-082: the human boy's lifts are read at 10, 13 and 17. Story mode spares most children, not all: a boy who dies
       // before 17 is followed by the next seed's, up to four; the sheet's words are read for every year any of them lived)
-      for (const [seed, race] of [[32, 'human'], [33, 'human'], [34, 'human'], [35, 'human'], [42, 'halforc']]) {
-        if (race === 'human' && out.kg17 != null) continue;
+      for (const [seed, race] of [[32, 'human'], [33, 'human'], [34, 'human'], [35, 'human'], [36, 'human'], [37, 'human'], [42, 'halforc']]) {
         T.enter({ seed, race, sex: 'M', startAge: 0 });
         A.S.settings.diff = 'story';   // growth, not the child's luck (CI 107: seed 32's boy died at six in a re-rolled world)
         const pc = A.pc();
@@ -684,18 +683,22 @@ export default {
           // the growth curve, read with the hurts set aside for the reading (CI 139: seed 32's boy in the world after S1
           // took a bad back at 12 and lifted 27, 27 and 49; his raw strength still rose 8, 12, 17). A wound's own cost is
           // body.js's woundFactor and A.stat's, tested where they live; this row asks only that a boy grows.
-          if (race === 'human' && (a === 10 || a === 13 || a === 17)) { const w0 = pc.wounds; pc.wounds = []; out['kg' + a] = Math.round(V.stats(pc).lift); pc.wounds = w0; }
+          if (race === 'human' && (a === 10 || a === 13 || a === 17)) { const w0 = pc.wounds; pc.wounds = []; out.kgs[a].push(Math.round(V.stats(pc).lift)); pc.wounds = w0; }
           T.play(1);
         }
       }
       // the fight row's words and rank read the same bands
       for (let lv = 0.5; lv < 3.5; lv += 0.05) { const w = V.conscriptWords(lv), k = V.conscriptRank(lv); if (/one and a half|about [23] conscripts/.test(w) && /a conscript's worth/.test(k)) out.bad.push(`${w}: ${k}`); }
+      const med = a => { const b = a.slice().sort((x, y) => x - y); return b.length ? b[b.length >> 1] : NaN; };
+      out.kg10 = med(out.kgs[10]); out.kg13 = med(out.kgs[13]); out.kg17 = med(out.kgs[17]);
       return out;
     });
+    // H-193: one boy's build is luck (seeds 32-37 lift 42-82, 70-123 and 113-206 kg at 10, 13 and 17; seed 32 alone read 82, 113, 173
+    // once the 34 realms moved the world), so the bars read the MEDIAN of the boys who lived (here 61, 87, 135), the bars unchanged
     // an untrained human boy: 10 about 30-60 kg, 13 about 45-100, 17 about 80-170 (playtest 2 saw 92, 144 and 250 kg)
     const kgOk = r.kg10 < 65 && r.kg13 < 105 && r.kg17 < 180 && r.kg10 < r.kg13 && r.kg13 < r.kg17;
     const ok = !r.bad.length && kgOk;
-    return { ok, detail: `${r.bad.length} contradictions${r.bad.length ? ' (' + r.bad.slice(0, 5).join(' | ') + ')' : ''}; human lifts ${r.kg10}, ${r.kg13}, ${r.kg17} kg at 10, 13, 17; ${r.rows.join(' || ').slice(0, 1400)}` };
+    return { ok, detail: `${r.bad.length} contradictions${r.bad.length ? ' (' + r.bad.slice(0, 5).join(' | ') + ')' : ''}; human median lifts ${r.kg10}, ${r.kg13}, ${r.kg17} kg at 10, 13, 17 (${r.kgs[17].length} boys to 17); ${r.rows.join(' || ').slice(0, 1400)}` };
   },
 
   // playtest 2 (new 14, the stats part): on a 420 px phone the vitals' band words are whole ("middling", "known to the

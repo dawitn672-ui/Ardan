@@ -1126,7 +1126,7 @@
   CO.renameOath = function (pc, was) {
     const M = CO.mine(pc);
     if (!M) return;
-    const name = `${CO.coName(M.d, M.b, M.i)} (the ${M.d.name})`;
+    const cn = CO.coName(M.d, M.b, M.i), name = cn.includes(M.d.name) ? cn : `${cn} (the ${M.d.name})`;   // H-193: a support battalion's name already says its division
     for (let k = A.S.log.length - 1, n = 0; k >= 0 && n < 3; k--, n++) {
       const e = A.S.log[k];
       for (const l of e.lines || []) if (typeof l[0] === 'string' && l[0].includes(' of ' + was + '.')) { l[0] = l[0].replace(' of ' + was + '.', ' of the ' + name + '.'); return; }
