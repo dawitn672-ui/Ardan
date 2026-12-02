@@ -3723,3 +3723,14 @@ a world that starts above 2). **This hides a real flaw, recorded here so it is n
 out and nobody below Master has a gift of his own (no NPC talent letters; D-196's note). **The cure, owed in wave 4's skills
 work:** talent letters for every NPC (by hash, deterministic), then restore the floor to every year and every world.
 
+
+### D-215 · orc-only stories retargeted to half-orcs; orc foes and mercenaries retired (order 98) (2026-12-02; H-190)
+
+Orcs are demonic creatures and not playable (owner's order 98); half-orcs stay playable (Gorath POL-11, the Ughrak POL-34).
+The `pp_orc_*` memory stories (`src/events/40-memory-peoples`) fit half-orcs, so their conditions now ask for a half-orc
+only (the `mpe_orc_*` events at POL-11 and POL-34 were unreachable: no realm lets an orc live there). No event was retired.
+The foe generator (`A.makeOpponent`) and soldiering recruits (`08-soldiering`) no longer draw an orc person. The Great Ash
+Dragon and the Red Widow (70 and 80 tonnes) are titans in `GD.BEAST_TIER`. Tests that read orcs as a people read half-orcs.
+### D-216 · Load conversions run on `A.migrate`, before the save steps (2026-12-02; H-191)
+A conversion that changes what a save step reads (a realm's kind) must run before `SV.upgrade`, or the step's result moves
+when it is upgraded again. The realm-forms carry therefore also wraps `A.migrate`; carry is idempotent.

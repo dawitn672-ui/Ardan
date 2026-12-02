@@ -57,16 +57,22 @@ shared CPU (timing tests) the bottleneck. Don't start a timing-sensitive job (sp
 3. Re-run the tests the builder named plus `uiSmoke`, `renderRng`, `replayWithRender`, `v2svRoundTrip` on a fresh private
    build of the merged trunk, and `node --test tests/v2/*.test.js`, `tools/lint-stages.mjs`, `tools/lint-reasons.mjs`,
    `node tools/version.mjs check`, `node tools/lint-docs-index.mjs`. Two merged branches can break each other while each
-   passed alone.
+   passed alone, so **before a wave batch is pushed, run the whole check tier locally** on the merged trunk
+   (`node tests/run.mjs <build> --workers=4`, about an hour) plus the long-tier tests of every suite a branch touched; push
+   on zero failures or name each remaining one in the commit message (L-019). When a branch changes a rule (a race no
+   longer playable, a word retired), grep the tests and events for the old rule before merging it.
 4. A wave of several branches goes out as one batch: one commit whose message ends `[full ci]`, so both tiers run.
 
 ## 3. Read CI
 
-- `mcp__github__actions_list` (`list_workflow_runs`, `check.yml` or `long.yml`, branch `main`) gives the run; its jobs
-  (`list_workflow_jobs`) show which shard failed.
-- `mcp__github__get_job_logs` with `return_content: false` gives a `logs_url`; then
-  `bash .claude/skills/ardan-integration/scripts/ci-failures.sh '<logs_url>'` prints the FAIL lines and out-of-band
-  balance numbers. (Asking for the content directly floods the context.)
+The GitHub MCP tools are retired; use `gh api` (REST only; `gh pr`, `gh run` and GraphQL are refused).
+
+- `gh api "repos/dawitn672-ui/ardan/commits/<sha>/check-runs?per_page=100" --jq '.check_runs[] | [.name, .conclusion, (.details_url|split("/")|.[7])] | @tsv'`
+  gives every shard with its run id (one push to both `main` and `v2-integration` makes two runs of each workflow).
+- `gh api "repos/dawitn672-ui/ardan/actions/runs/<run>/jobs?per_page=100" --jq '.jobs[] | [.id,.name,.conclusion] | @tsv'`
+  gives the job ids; `gh api repos/dawitn672-ui/ardan/actions/jobs/<job>/logs | grep -E "FAIL  |passed, .* failed|out of band" | cut -c30-400`
+  prints the failures without flooding the context.
+- Re-run (at most once, per §4): `gh api -X POST repos/dawitn672-ui/ardan/actions/runs/<run>/rerun-failed-jobs`.
 - A new push cancels a run still going on the same branch; `[skip ci]` makes none. Records-only commits go `[skip ci]`.
 
 ## 4. Judge a failure

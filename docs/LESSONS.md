@@ -147,3 +147,17 @@ here before reporting success.
 - **Rule now:** cap the *size* too: builders on Sonnet unless the job is real design; briefs name files and lines and cap
   command output (agent-token-economy levers 4 and 5); a builder past about 250K tokens hands off and a fresh one continues;
   and the integrator hands off at each wave (L-017).
+
+### L-019 · 2026-12-02 · A wave batch pushed after 8 local tests came back with 22 failures
+- **What went wrong:** wave 1 (seven merged branches) went out as `[full ci]` after the engine's unit tests, the lints
+  and only 8 browser tests passed locally. CI failed 22 check-tier tests and one long-tier test, all deterministic, all
+  reproducible on the first local run: orc-player tests and events after orcs stopped being playable, old saves whose new
+  load step was not idempotent, realm-split treasuries, doubled unit names, a mile in a legend, a lint reading the new
+  Notion manifest. The weekly usage limit then hid the red result for four days.
+- **Root cause:** the local gate after a merge was sized for one branch, not for seven that each reshape the world; "two
+  merged branches can break each other" was written in the skill but the check that catches it was not run.
+- **Rule now:** before any wave batch is pushed, run the **whole check tier locally** on the merged trunk
+  (`node tests/run.mjs <build> --workers=4`, about an hour) and the long-tier tests of every suite a branch touched; push
+  only on zero failures, or with each remaining failure named in the commit message. A rule change (a race no longer
+  playable, a word retired) also greps the tests and events for the old rule before merging. Lives in:
+  `ardan-integration` §2 step 3.

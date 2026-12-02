@@ -227,7 +227,7 @@ export default {
   },
 
   // playtest 2 (new 7): the duel screen's chance across peoples. The duel engine gives some races an edge of its own
-  // (a giant's blood, an orc's burst and mass) that the worth never read, and the v2 shift was added on top: the screen
+  // (a giant's blood, a half-orc's burst and mass) that the worth never read, and the v2 shift was added on top: the screen
   // said 37 in 100 where giants won 86, 50 where humans beat orcs 4 times in 100. Each pairing, both seats, is now
   // within a few points of what the duels do.
   async flRaceOdds(pg) {
@@ -239,10 +239,10 @@ export default {
       for (const id in A.S.realms) { const p = A.makeFoe({ realm: id, tier: 2 }); (byRace[p.race] = byRace[p.race] || []).push(id); }
       const pool = (rc, n) => { const ids = [], realms = byRace[rc] || []; for (let i = 0; ids.length < n && i < n * 3 && realms.length; i++) { const p = A.makeFoe({ realm: realms[i % realms.length], tier: 1 + i % 5 }); if (p.race !== rc) continue; p.npcTemp = false; A.S.people[p.id] = p; ids.push(p.id); } return ids; };
       const P = { human: pool('human', 80) };
-      for (const rc of ['orc', 'giant', 'dwarf']) P[rc] = pool(rc, 80);
+      for (const rc of ['halforc', 'giant', 'dwarf']) P[rc] = pool(rc, 80);
       const rr = L.rng(4701);
       L.quiet(() => {
-        for (const rc of ['orc', 'giant', 'dwarf']) for (const [ra, rb] of [[rc, 'human'], ['human', rc]]) {
+        for (const rc of ['halforc', 'giant', 'dwarf']) for (const [ra, rb] of [[rc, 'human'], ['human', rc]]) {
           if (!P[ra].length || !P[rb].length) { out.push({ k: `${ra} v ${rb}`, n: 0 }); continue; }
           let shown = 0, won = 0, n = 0;
           for (let k = 0; k < 240; k++) {
