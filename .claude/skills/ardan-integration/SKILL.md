@@ -36,7 +36,9 @@ A builder knows only its brief. Each brief carries:
   numbers, and the decisions already made that it must follow (e.g. a fixed name mapping other builders also use).
 - **File ownership:** which files are its own and which belong to builders running at the same time. When two must touch
   one data file, split by field (one edits names and text, the other rarity fields) so the merge is line-clean.
-- **Proof:** the private build path (`/tmp/ardan/<name>/x.html`), the tests by name, the lints, the bench if balance can
+- **Proof:** the private build path (`/tmp/ardan/<name>/x.html`), the tests by name and, when the change touches a shared
+  rule, the map, saves or the month's loop, the whole quick tier on the branch through `scripts/run-shards.sh`, reported as
+  its count (L-022), the lints, the bench if balance can
   move, world-robust tests (H-082), and "do not lower a bar; if a bar reads one world's luck, make it robust and write the
   readings in a comment".
 - **Lean output (Ponytail's idea, adapted):** "Make the smallest change that fully solves it; no unrequested refactors,

@@ -175,3 +175,14 @@ here before reporting success.
   check); a merge
   is committed only after `grep -c '^<<<<<<<\|^>>>>>>>'` reads 0 on every conflicted file, as its own step; a builder's
   brief that holds more than about four build steps is split into two briefs. Lives in: `ardan-integration` §1 and §2.
+
+### L-022 · 2026-12-02 · Two builders reported "done" with 12 and 13 tests broken
+- **What went wrong:** the relationships builder and the map builder each ran the tests their brief named and reported
+  green; the whole quick tier on each branch alone then failed 12 (relationships: memory packs that set a bond by fiat,
+  the People labels) and 13 (map: a determinism slip, saves doubled, demons on the continent, world bars). Found only at
+  integration, after alpha 21, costing a second round of three fixers.
+- **Root cause:** the briefs' proof was a hand-picked list; a change that touches a shared rule (who may be a friend) or
+  the ground everything stands on (the map) reaches tests no one thinks to list.
+- **Rule now:** a builder whose change touches a shared rule, the map, saves or the month's loop proves it with the whole
+  quick tier on its own branch (`scripts/run-shards.sh`, two workers if others run), and reports the tier's count, not a
+  list. Lives in: `ardan-integration` §1 (the Proof line).
