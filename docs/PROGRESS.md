@@ -12,12 +12,12 @@ The owner hands over every decision (order 100). Order 97's brief, with 98 and 9
 a batch, runs both CI tiers and is cut as a version. A line is ticked with its commit when merged and green.
 
 **Wave 1 · the diagnostic's contradictions (orders 98, 99)** (builders running)
-- [ ] The world keeps its Grandmasters (s1Census, H-167)
-- [ ] Primordials Noir, Blanc, Red; Vaskareth the storm ancient; demons by rank; lower demons dumb; orcs demonic creatures, not playable; ancient demons ten lower; trolls and ogres 230-270 (H-168..170)
-- [ ] One rarity ladder (basic, rare, epic, legendary, mythical); legendary classes one holder, no advance; mythical sets; Dragon Slayer (H-171..173)
-- [ ] "Legend" means one thing; the Sword Saint in the lore; kings' levels personal (H-174..176)
-- [ ] Thirty-four realms of five forms (H-177, 178)
-- [ ] Cut v2.1.0-alpha.21
+- [x] The world keeps its Grandmasters (s1Census, H-167)
+- [x] Primordials Noir, Blanc, Red; Vaskareth the storm ancient; demons by rank; lower demons dumb; orcs demonic creatures, not playable; ancient demons ten lower; trolls and ogres 230-270 (H-168..170)
+- [x] One rarity ladder (basic, rare, epic, legendary, mythical); legendary classes one holder, no advance; mythical sets; Dragon Slayer (H-171..173)
+- [x] "Legend" means one thing; the Sword Saint in the lore; kings' levels personal (H-174..176)
+- [x] Thirty-four realms of five forms (H-177, 178)
+- [x] Cut v2.1.0-alpha.21 (2026-12-02 at dcc2084e, both tiers green after the CI fixes H-190 to H-194)
 
 **Wave 2 · the ground**
 - [ ] The final map: one continent (no Dawnlands, no Sunset Isles), 34 larger realms, 1,000+ provinces, every city, town and village with its makeup, roads and way-stations, Hell off the south coast, one Dragon Mountains, the Sword Saint's home with its reason
