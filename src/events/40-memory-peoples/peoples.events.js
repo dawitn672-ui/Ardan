@@ -1076,13 +1076,13 @@
             fx: { coinPct: -0.5, them: { op: -10 } } } },
       ],
     },
-    // ================================================================== Orcs (Gorath POL-11, the Ughrak POL-34, orcs abroad)
+    // ================================================================== Orcs (Gorath POL-11, the Ughrak POL-34, orcs abroad) (order 98: orcs are demonic creatures, not playable; these stories belong to half-orcs, D-215)
 
     // pp_orc_hyena: going out for a deed-name, you hunted the hyenas that take the foals, and came home without one
     {
       id: "mpe_orc_hyena_dusk",
       title: "Laughter at the foal pens",
-      cond: (p, C) => C.race(p, "orc", "halforc") && C.adult(p) && C.flag(p, "pp_orc_hyena") && A.S.year - p.flags.pp_orc_hyena >= 2,
+      cond: (p, C) => C.race(p, "halforc") && C.adult(p) && C.flag(p, "pp_orc_hyena") && A.S.year - p.flags.pp_orc_hyena >= 2,
       w: 3, once: true,
       text: p => `${Ago(p, "pp_orc_hyena")} ago you went out to the foal pens at dusk after the hyenas, and came home without a name. They are back. Two foals are gone, and the herders say the pack is bigger. Last winter a cousin of the clan died on the grass beyond the pens and was never brought in. The clan-mothers say hyenas carry the souls of the unburied.`,
       choices: [
@@ -1104,9 +1104,9 @@
     {
       id: "mpe_orc_wave_fourth",
       title: "The fourth wave",
-      cond: (p, C) => C.race(p, "orc", "halforc") && C.adult(p) && !C.old(p) && C.flag(p, "pp_orc_firstwave") && A.S.year - p.flags.pp_orc_firstwave >= 2,
+      cond: (p, C) => C.race(p, "halforc") && C.adult(p) && !C.old(p) && C.flag(p, "pp_orc_firstwave") && A.S.year - p.flags.pp_orc_firstwave >= 2,
       w: 3, once: true,
-      setup: (p, ctx) => { make(p, ctx, { race: "orc", sex: "M", age: 34, occ: "war-captain of the first wave" }); },
+      setup: (p, ctx) => { make(p, ctx, { race: "halforc", sex: "M", age: 34, occ: "war-captain of the first wave" }); },
       text: p => `The first wave, in earnest this time, against a line of human pikes on a river bank. Three waves have struck and fallen back to the rest line, and the horses are blowing white. {themFull} has kept you in the first wave since the relay drill ${ago(p, "pp_orc_firstwave")} ago. Now {theyHe} calls a fourth wave on blown horses. The drum is already beating.`,
       choices: [
         { t: "Ride the fourth wave", check: { s: "mounted", s2: "sta", d: 56 },
@@ -1128,9 +1128,9 @@
     {
       id: "mpe_orc_wave_young",
       title: "A rider like you were",
-      cond: (p, C) => C.race(p, "orc", "halforc") && C.adult(p) && C.flag(p, "mpe_orc_wave_leader") && A.S.year - p.flags.mpe_orc_wave_leader >= 3,
+      cond: (p, C) => C.race(p, "halforc") && C.adult(p) && C.flag(p, "mpe_orc_wave_leader") && A.S.year - p.flags.mpe_orc_wave_leader >= 3,
       w: 3, once: true,
-      setup: (p, ctx) => { make(p, ctx, { race: "orc", age: 16, occ: "a rider of the rest line" }); },
+      setup: (p, ctx) => { make(p, ctx, { race: "halforc", age: 16, occ: "a rider of the rest line" }); },
       text: "You lead a wave of your own now. {themFull} rides in it, barely grown and fearless, and begs a place in the first wave before the summer fighting. {theyHe} rides as you did at the relay drill: every wave at full fury, nothing kept back. {theirHis} mother finds you at the horse lines and asks you, quietly, to say no.",
       choices: [
         { t: "Give {themHim} the first wave", check: { s: "command", s2: "ins", d: 50 },
@@ -1152,7 +1152,7 @@
     {
       id: "mpe_orc_wave_last",
       title: "Thirty breaths",
-      cond: (p, C) => C.race(p, "orc", "halforc") && C.adult(p) && C.flag(p, "pp_orc_firstwave") && A.S.year - p.flags.pp_orc_firstwave >= 12,
+      cond: (p, C) => C.race(p, "halforc") && C.adult(p) && C.flag(p, "pp_orc_firstwave") && A.S.year - p.flags.pp_orc_firstwave >= 12,
       w: 2, once: true,
       text: p => `${Ago(p, "pp_orc_firstwave")} in the first wave. Orcs burn fast, and your chest whistles after two minutes now; thirty breaths in the rest line are not enough any more. The drum-master wants you in the first wave once more, for the charge before the war-chief at the Great Ride. Every young rider in the clan will be watching who rides it.`,
       choices: [
@@ -1174,7 +1174,7 @@
     {
       id: "mpe_orc_tarn_gordush",
       title: "Across the Gordush",
-      cond: (p, C) => C.realm(p, "POL-11") && C.race(p, "orc", "halforc") && C.adult(p) && C.flag(p, "pp_orc_tarnmet") && A.S.year - p.flags.pp_orc_tarnmet >= 2 && fine("CHR-0301"),
+      cond: (p, C) => C.realm(p, "POL-11") && C.race(p, "halforc") && C.adult(p) && C.flag(p, "pp_orc_tarnmet") && A.S.year - p.flags.pp_orc_tarnmet >= 2 && fine("CHR-0301"),
       w: 3, once: true,
       setup: (p, ctx) => { fig(p, ctx, "CHR-0301"); },
       text: p => `${Ago(p, "pp_orc_tarnmet")} ago you rode to the Gashmar guest camp and found {themFull} younger than the songs and tireder. He remembers your clan's grass. Now his rider is at your fire: Tarn means to cross the Gordush at new moon and burn the License Law tally-houses in the Harrow villages. The war-chief's guest-law forbids it. Tarn wants riders who came to see him before the songs did.`,
@@ -1196,7 +1196,7 @@
     {
       id: "mpe_orc_tarn_fury",
       title: "The blood fury",
-      cond: (p, C) => C.realm(p, "POL-11") && C.race(p, "orc", "halforc") && C.adult(p) && C.flag(p, "mpe_orc_tarn_rode") && A.S.year - p.flags.mpe_orc_tarn_rode >= 2 && fine("CHR-0301"),
+      cond: (p, C) => C.realm(p, "POL-11") && C.race(p, "halforc") && C.adult(p) && C.flag(p, "mpe_orc_tarn_rode") && A.S.year - p.flags.mpe_orc_tarn_rode >= 2 && fine("CHR-0301"),
       w: 3, once: true,
       setup: (p, ctx) => { fig(p, ctx, "CHR-0301"); },
       text: "{themFull} comes to your fire alone, which he never does. On the last raid the blood fury took him, as it took his father, and he cut down one of his own riders before it passed. \"You rode with me,\" he says. \"If it takes me again, someone must stop me. With a blade, if it comes to that. Swear it.\"",
@@ -1217,7 +1217,7 @@
     {
       id: "mpe_orc_redhand_voice",
       title: "The rider with the red hand",
-      cond: (p, C) => C.realm(p, "POL-11") && C.race(p, "orc", "halforc") && C.adult(p) && C.flag(p, "pp_orc_redhand") && A.S.year - p.flags.pp_orc_redhand >= 2 && fine("CHR-0295"),
+      cond: (p, C) => C.realm(p, "POL-11") && C.race(p, "halforc") && C.adult(p) && C.flag(p, "pp_orc_redhand") && A.S.year - p.flags.pp_orc_redhand >= 2 && fine("CHR-0295"),
       w: 3, once: true,
       setup: (p, ctx) => { fig(p, ctx, "CHR-0295"); ctx.holds = rules("POL-11", "CHR-0295") ? 1 : 0; },
       text: (p, ctx) => ctx.holds
@@ -1242,7 +1242,7 @@
     {
       id: "mpe_orc_redhand_night",
       title: "The remount herds",
-      cond: (p, C) => C.realm(p, "POL-11") && C.race(p, "orc", "halforc") && C.adult(p) && C.flag(p, "mpe_orc_redhand_spoke") && A.S.year - p.flags.mpe_orc_redhand_spoke >= 2 && fine("CHR-0295") && !rules("POL-11", "CHR-0295"),
+      cond: (p, C) => C.realm(p, "POL-11") && C.race(p, "halforc") && C.adult(p) && C.flag(p, "mpe_orc_redhand_spoke") && A.S.year - p.flags.mpe_orc_redhand_spoke >= 2 && fine("CHR-0295") && !rules("POL-11", "CHR-0295"),
       w: 3, once: true,
       setup: (p, ctx) => { fig(p, ctx, "CHR-0295"); },
       text: "Skarn's rider says the war-chief's lips grey after every hard ride now. When he falls, {themFull} means to hold the staff before the Drum Council can sit. He needs the remount herds at {capital} in his riders' hands that night, and you know the herd-guards. You spoke for the Redhand once. Now he wants more than a voice.",
@@ -1265,7 +1265,7 @@
     {
       id: "mpe_orc_merc_cousins",
       title: "Cousins on the other side",
-      cond: (p, C) => C.race(p, "orc", "halforc") && C.adult(p) && !C.old(p) && C.flag(p, "pp_orc_merc") && A.S.year - p.flags.pp_orc_merc >= 2,
+      cond: (p, C) => C.race(p, "halforc") && C.adult(p) && !C.old(p) && C.flag(p, "pp_orc_merc") && A.S.year - p.flags.pp_orc_merc >= 2,
       w: 3, once: true,
       setup: (p, ctx) => { make(p, ctx, { race: "human", sex: "M", age: 40, occ: "a recruiter for southern princes" }); },
       text: p => `{themFull}, the recruiter with the mule of silver, is back, ${ago(p, "pp_orc_merc")} after your season of other people's war. This time the pay is sixty suns a month. The other side, he admits, has hired orc riders too: clan-cousins of yours, at forty. "Two minutes of you against two minutes of them," he says. "Whoever wins, it will be a short fight."`,
@@ -1289,7 +1289,7 @@
     {
       id: "mpe_orc_merc_widows",
       title: "The dead riders' silver",
-      cond: (p, C) => C.race(p, "orc", "halforc") && C.adult(p) && C.flag(p, "pp_orc_merc") && A.S.year - p.flags.pp_orc_merc >= 4,
+      cond: (p, C) => C.race(p, "halforc") && C.adult(p) && C.flag(p, "pp_orc_merc") && A.S.year - p.flags.pp_orc_merc >= 4,
       w: 2, once: true,
       text: p => `${Ago(p, "pp_orc_merc")} ago you came home from a southern war with a purse of silver. Not all your age-mates came home, and the prince never paid the dead riders' last month. Now the clan-mothers of three of them are at your fire. You know the road, you know the human tongue, and you came back. They want their silver.`,
       choices: [
@@ -1311,7 +1311,7 @@
     {
       id: "mpe_orc_thardush_oath",
       title: "The War-Mother's question",
-      cond: (p, C) => C.realm(p, "POL-34") && C.race(p, "orc", "halforc") && C.adult(p) && C.flag(p, "pp_orc_thardush") && A.S.year - p.flags.pp_orc_thardush >= 2 && fine("CHR-0333"),
+      cond: (p, C) => C.realm(p, "POL-34") && C.race(p, "halforc") && C.adult(p) && C.flag(p, "pp_orc_thardush") && A.S.year - p.flags.pp_orc_thardush >= 2 && fine("CHR-0333"),
       w: 3, once: true,
       setup: (p, ctx) => { fig(p, ctx, "CHR-0333"); },
       text: p => `${Ago(p, "pp_orc_thardush")} ago you rode in {themFull}'s second wave at Thardush. The rye never came, and the Whitehorns went past the cairns. Now Drevna accuses the League of burning the Sevmir farms, and the War-Mother wants every Whitehorn rider to swear before her spear that they never crossed. {them} is asking each rider to swear. He is asking you.`,
@@ -1331,7 +1331,7 @@
     {
       id: "mpe_orc_thardush_ferry",
       title: "The farm-boy's finger",
-      cond: (p, C) => C.realm(p, "POL-34") && C.race(p, "orc", "halforc") && C.adult(p) && C.flag(p, "mpe_orc_thardush_oath") && A.S.year - p.flags.mpe_orc_thardush_oath >= 2,
+      cond: (p, C) => C.realm(p, "POL-34") && C.race(p, "halforc") && C.adult(p) && C.flag(p, "mpe_orc_thardush_oath") && A.S.year - p.flags.mpe_orc_thardush_oath >= 2,
       w: 3, once: true,
       setup: (p, ctx) => {
         const q = fine("CHR-0384") ? castP("CHR-0384") : null;
@@ -1748,7 +1748,7 @@
       title: "Filed-tooth",
       cond: (p, C) => C.race(p, "halforc") && C.adult(p) && !C.realm(p, "POL-11", "POL-34") && C.flag(p, "pp_ho_filed") && A.S.year - p.flags.pp_ho_filed >= 4,
       w: 2, once: true,
-      setup: (p, ctx) => { make(p, ctx, { race: "orc", realm: "POL-11", sex: "M", age: 26, occ: "a horse-trader of Gorath" }); },
+      setup: (p, ctx) => { make(p, ctx, { race: "halforc", realm: "POL-11", sex: "M", age: 26, occ: "a horse-trader of Gorath" }); },
       text: p => `{themFull}, a horse-trader of Gorath, sits his horse in the {home} horse lines and studies your mouth. Then he says a word in the orc tongue that the town does not understand and you do: filed-tooth. It means a half-blood who filed down for the humans. You did, ${ago(p, "pp_ho_filed")} ago. He says it loud enough for every orc at the lines.`,
       choices: [
         { t: "Pull him off his horse", check: { s: "unarmed", s2: "str", d: 52 },

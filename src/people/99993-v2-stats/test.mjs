@@ -54,7 +54,7 @@ export default {
     return { ok, detail: `str/lift by age ${r.byAge.map(x => `${x[0]}: ${x[1]}, ${x[2]} kg`).join('; ')} (three lives' lifts summed by age: ${l.join(', ')} kg; ${lives.length} lives to 25); fx str +3: cond ${r.before.c} -> ${r.after.c}, st ${r.before.st} -> ${r.after.st}, C.stat ${r.before.cstat} -> ${r.after.cstat}; lift ${r.peak} kg now, ${r.old} kg at 70` };
   },
 
-  // races are different bodies: in conscripts a giant beats an orc beats a man beats an elf, and the old scale follows
+  // races are different bodies: in conscripts a giant beats a half-orc (orcs are demonic creatures, not people, order 98) beats a man beats an elf, and the old scale follows
   async v2sRaces(pg) {
     const r = await pg.evaluate(() => {
       const by = {};
@@ -76,7 +76,7 @@ export default {
       return { out, giant: +giant.toFixed(1), hero: +hero.toFixed(1) };
     });
     const o = r.out;
-    const ok = o.giant.lv > 5 * o.human.lv && o.orc.lv > 1.5 * o.human.lv && o.dwarf.lv > o.human.lv && o.giant.worth > o.human.worth + 20 &&
+    const ok = o.giant.lv > 5 * o.human.lv && o.halforc.lv > 1.15 * o.human.lv && o.dwarf.lv > o.human.lv && o.giant.worth > o.human.worth + 20 &&
       o.giant.h > 300 && o.dwarf.h < o.human.h && o.giant.lift > 10 * o.human.lift && r.giant > 12 && r.giant < 30 && r.hero >= r.giant * 0.8;
     return { ok, detail: Object.entries(o).map(([k, v]) => `${k} (${v.n}) ${v.lv} conscripts, worth ${v.worth}, lift ${v.lift} kg, ${v.h} cm`).join('; ') + `; an ordinary giant ${r.giant} conscripts, a master human with a breakthrough in order gear ${r.hero}` };
   },
@@ -585,7 +585,7 @@ export default {
       const med = {}; for (const k in shift) { const a = shift[k].sort((x, y) => x - y); med[k] = a[a.length >> 1]; }
       return { n: xs.length, r: c / Math.sqrt(vx * vy), same: same.every(Boolean), med };
     });
-    const ok = r.r > 0.75 && r.same && r.med.giant > 25 && r.med.orc > 4 && r.med.dwarf > 0 && r.med.elf <= 1;
+    const ok = r.r > 0.75 && r.same && r.med.giant > 25 && r.med.halforc > 4 && r.med.dwarf > 0 && r.med.elf <= 1;
     return { ok, detail: `${r.n} humans: r = ${r.r.toFixed(3)} between ln v2 conscripts and the release's worth; a human's worth unchanged: ${r.same}; median shift by race ${Object.entries(r.med).map(([k, v]) => k + ' ' + (v > 0 ? '+' : '') + v).join(', ')}` };
   },
 
@@ -665,7 +665,7 @@ export default {
       const BAD = [/grown m[ae]n/, /ordinary man/, /fells any man/, /toddler/, /as fast as a child/];
       // (H-082: the human boy's lifts are read at 10, 13 and 17. Story mode spares most children, not all: a boy who dies
       // before 17 is followed by the next seed's, up to four; the sheet's words are read for every year any of them lived)
-      for (const [seed, race] of [[32, 'human'], [33, 'human'], [34, 'human'], [35, 'human'], [42, 'orc']]) {
+      for (const [seed, race] of [[32, 'human'], [33, 'human'], [34, 'human'], [35, 'human'], [42, 'halforc']]) {
         if (race === 'human' && out.kg17 != null) continue;
         T.enter({ seed, race, sex: 'M', startAge: 0 });
         A.S.settings.diff = 'story';   // growth, not the child's luck (CI 107: seed 32's boy died at six in a re-rolled world)
