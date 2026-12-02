@@ -1019,7 +1019,7 @@ UI.rosterCard = function (pc) {
     (groups[gk] = groups[gk] || []).push(x);
   }
   let h =
-    '<div class="card roster"><div class="row"><span class="tag">Around you</span><span class="tiny muted grow">You know their names and posts — not them. Getting to know someone takes an evening and is your choice.</span></div>';
+    '<div class="card roster"><div class="row"><span class="tag">Around you</span><span class="tiny muted grow">You know their names and posts, not them. Getting to know one takes an evening.</span></div>';
   for (const g of [
     "Above you",
     "Your staff",
@@ -1044,7 +1044,7 @@ UI.TAB.people = function (pc) {
   // B5's desktop budget of 270 in view; 15 words now)
   return (
     UI.rosterCard(pc) +
-    '<p class="small muted" style="margin-top:0">The people you have chosen to know. A bond left untended fades within a few years.</p>' +
+    '<p class="small muted" style="margin-top:0">People you chose to know. A bond left alone fades in a few years.</p>' +
     UI.peopleBonds(pc)
   );
 };

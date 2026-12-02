@@ -85,7 +85,7 @@ export default {
     // (legend, bands, unit edges), the side bands are painted by UI.bfBands (so the camera can repaint them), and the
     // action row sticks to the bottom of the side column; drawing changes nothing
     const r = await pg.evaluate(() => {
-      for (let seed = 9704; seed < 9712; seed++) {
+      for (let seed = 9704; seed < 9724; seed++) {
         A.newGame({ seed, race: 'human', realm: 'POL-01', status: 'peasant', sex: 'M', startAge: 22 });
         const pc = A.pc(); A.startWar('POL-01', A.neighbors('POL-01')[0], null, 'conquest'); A.enlist(pc); pc.mil.rank = 4;
         let F = null;
@@ -97,6 +97,9 @@ export default {
         }
         if (!F || !A.CO) continue;
         A.CO.place(pc);
+        // a sapper or a medic serves in a support battalion, which stands behind the line and has no company on the field
+        // (CO.buildSide skips it by design): such a world has no company of his to mark, so the next is tried (H-194)
+        { const mc = pc.mil.co, md = mc && A.divById(mc.div); if (md && md.bs[mc.b] && A.CO.isSup(md.bs[mc.b].c)) continue; }
         A._battlePlace = F.loc; let B; try { B = A.newBattleForPC(pc, F.war, F.aIds.includes(pc.mil.div) ? F.b : F.a); } finally { A._battlePlace = null; }
         if (!B.co) continue;
         A.S.queue.unshift({ type: 'battle', b: B }); A.battleStep();

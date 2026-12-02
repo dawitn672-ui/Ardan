@@ -4111,3 +4111,16 @@ drills crossbows, not archers, so a bowman's arm stands among the three offers i
 (red before wave 1 too): the farmer's rating was the last year's draw, swinging ±6; now the mean of the eight years (7 of 8
 lives up with the axe at 60). No game code changed.
 **Undo.** Revert the five test commits on `fix-w1-realms`.
+
+### H-194 · 2026-12-02 · Wave 1 CI, second pass: a sapper has no company on the field; the people page trimmed
+Integrator, after the four fixers (H-190 to H-193) turned the 23 wave-1 failures green. GitHub's check tier on 9306c637
+found two more, both deterministic: `bfYouAndSides` (the fixers' changes moved seed 9706's player into battalion 10, a
+support battalion; `CO.buildSide` keeps support battalions off the field by design, so there was no company of his to
+mark): the test now passes over a world whose player serves in a support battalion, and reads seeds 9704 to 9723 instead
+of 9711. `b5Budget` (the ruler's people page at 1366 x 768: 277 words in view against 270, 231 in the page against 230;
+the count moves with who sits on the council): the two fixed lines of the page are shorter ("You know their names and
+posts, not them. Getting to know one takes an evening." and "People you chose to know. A bond left alone fades in a few
+years.", `src/core/release/core/23-ui-e.js`); the bar is unchanged and the page now reads exactly 270, so the council's
+per-person lines are owed to wave 5's declutter (docs/PROGRESS.md). The timing tests red on one of the two runs of the
+same commit (s1Cost 1.019 ms against 1, scaleTiming, nyOneRedraw, d9OneMap on one shard 0) passed on the other run: the
+runner, per ardan-integration §4; s1Cost was 1.052 before wave 1 and stays watched.
