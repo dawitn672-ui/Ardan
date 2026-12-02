@@ -51,7 +51,9 @@ FL.duelRow = id => GD.BEAST_DUEL[id] || GD.BEAST_DUEL[FL.STANDIN[A.beastTier ? A
 // great beasts, and even as animals their duels said so (a master alone won about half the time; against the other
 // animals a veteran does). Four untagged sea and tropical beasts of one to fifty tonnes fell back to "animal"; titans
 // are "over a tonne". A great beast's duel stats are the great tier's (A.fighterBeast), so the retag makes them harder.
-Object.assign(GD.BEAST_TIER, { 'CRE-53': 'great', 'CRE-55': 'great', 'CRE-13': 'titan', 'CRE-14': 'titan', 'CRE-18': 'titan', 'CRE-50': 'titan' });
+Object.assign(GD.BEAST_TIER, { 'CRE-53': 'great', 'CRE-55': 'great', 'CRE-13': 'titan', 'CRE-14': 'titan', 'CRE-18': 'titan', 'CRE-50': 'titan',
+  // order 98's dragons (70 and 80 tonnes) were still "great" by HP: a titan is over a tonne
+  'CRE-01': 'titan', 'CRE-02': 'titan' });
 // The tier texts, said as the duel engine does it (test flTierTexts holds each number within 10 points).
 // The release said an animal is something "one trained fighter can kill"; alone, a trained fighter wins about one fight
 // in four against the animals, a veteran about half (tools/bench/fights-audit.mjs, tiers: 22.6% and 52.6% of 500 duels).

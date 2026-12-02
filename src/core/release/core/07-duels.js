@@ -680,7 +680,8 @@ A.makeOpponent = function (pc, kind, tier) {
       ? A.realm(pc.realm)
         ? A.realm(pc.realm).race
         : "human"
-      : A.pick(["human", "orc", "halforc", "dwarf", "elf"]),
+      : // order 98: orcs are demonic creatures, not people to meet in a duel; half-orcs stay (D-215)
+        A.pick(["human", "halforc", "dwarf", "elf"]),
     cult = A.cultureFor(race, pc.realm),
     sex = A.chance(0.85) ? "M" : "F",
     R2 = GD.RACES[race],

@@ -9,7 +9,7 @@ A.makeSquad = function (pc) {
   for (let i = 0; i < n; i++) {
     const r = A.realm(realm);
     let race = r ? r.race : "human";
-    if (m.merc || A.chance(0.12)) race = A.pick(["human", "human", "halforc", "orc", "dwarf", "halfelf"]);
+    if (m.merc || A.chance(0.12)) race = A.pick(["human", "human", "halforc", "dwarf", "halfelf"]);
     if (race === "giant") race = "human";
     const cult = A.cultureFor(race, realm),
       sex = A.chance(0.9) ? "M" : "F",
