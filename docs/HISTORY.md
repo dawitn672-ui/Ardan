@@ -4070,3 +4070,12 @@ desert name pools (Emir and Sultan are given names) and in code (a regex in 28-e
 
 **Undo.** Revert the step's commits on `o99-realms`; old saves loaded since keep the new words (harmless: the rules only
 rename).
+
+### H-191 · 2026-12-02 · Old saves upgrade once: the realm forms are carried before the v2 save steps (wave 1 fixer F2; D-216)
+**Done.** `v2svOldCycle2`, `v2svOldRelease` and `sk2Migrate` ("upgrading again changed it") failed since the 34-realms merge.
+Root cause: `REALM_FORMS.carry` ran on `A.deserialize`, after `SV.upgrade`, so the `standing` step (9999978) sized each realm's
+knights from the old `r.type` (fallback kind), then carry renamed the type, and a second upgrade read the new kind (POL-02
+`kn.t` 2138 vs 1900). Fix: `b-forms.core.js` also carries on `A.migrate` (before the steps; carry is idempotent, so the
+deserialize carry stays). `genPure` read one world's luck (the extra mortality pass killed nobody on seed 4411): it now tries
+seeds 4411.. until the pass kills someone, purity and same-twice held for every seed tried (H-082).
+**Undo.** Revert the commit on `fix-w1-saves`.

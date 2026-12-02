@@ -3723,3 +3723,7 @@ a world that starts above 2). **This hides a real flaw, recorded here so it is n
 out and nobody below Master has a gift of his own (no NPC talent letters; D-196's note). **The cure, owed in wave 4's skills
 work:** talent letters for every NPC (by hash, deterministic), then restore the floor to every year and every world.
 
+
+### D-216 · Load conversions run on `A.migrate`, before the save steps (2026-12-02; H-191)
+A conversion that changes what a save step reads (a realm's kind) must run before `SV.upgrade`, or the step's result moves
+when it is upgraded again. The realm-forms carry therefore also wraps `A.migrate`; carry is idempotent.
