@@ -34,6 +34,10 @@ a batch, runs both CI tiers and is cut as a version. A line is ticked with its c
 
 **Wave 4 · depth**
 - [ ] **NPC talent letters for every person** (owed: D-NEW-2), then restore s1Census's every-year, every-world floor
+- [ ] **Scutage from nowhere** (found by fixer F3, H-192): a lord who answers a call with coin pays it into the crown's chest (`CM.collect`, `src/war/9999951-commands/b-summons.core.js`) but no lord's purse is debited. Coin must come from someone (order 54).
+- [ ] **A fight its war's peace ends gets no reckoning** (fixer F4, H-193): the field, the dead and the panels vanish when a peace lands mid-scene; decide what the player is told.
+- [ ] **Orc leftovers** (fixer F1, H-190): `GD.RACE_LIST` still lists orc; `04-realms-and-war-years-a.js:1064`, `-b.js:1077-1080`, `18-event-view-a.js:2366`, the realm-blood test's regex. Retire with order 98 in wave 5.
+- [ ] **"the" before a realm-form name in running text** (fixer F4): only the oath line was fixed; sweep every call site with the cold-reader-naming audit in wave 5.
 - [ ] Skills in the thousands: kinds and subkinds, level by training, quality by evolution, heredity or race, merging can raise rarity, family arts never merge and may reject, skill against use
 - [ ] Profiles of every notable person down to merchants and people of promise; noteworthy houses playable
 - [ ] Merchants from comfortable to richer than kings; markets deep enough for one to dominate (never a label)
