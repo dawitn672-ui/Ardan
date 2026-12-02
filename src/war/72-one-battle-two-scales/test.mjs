@@ -226,6 +226,9 @@ export default {
         for (let k = 0; k < 30 && h; k++) { if (m.over) break; A.missionChoose(TS_PICK(m, 'steady')); h = A.S.queue[0] && A.S.queue[0].m === m ? A.S.queue[0] : TSX.until('steady'); }
         // a division pulled out of the line has its panels when the fight it left is over (twoScalesOtherLives holds that)
         if (!m.over || !A.pc().alive || (m.ts.end && m.ts.end.out)) continue;
+        // H-193: a fight that vanished mid-scene (its war ended in a peace, A.on('warEnd')) has no winner and so no
+        // reckoning to give: only a fight that was fought to its end owes the three panels (the next of the six)
+        if (m.ts.end && m.ts.end.won == null) continue;
         A.missionClose();
         const lines = A.S.log.flatMap(e => e.lines || []).filter(l => l[1] === 'big' && l[0].includes(place) && names.some(n => l[0].includes(n)));
         const book = A.chronicleBook().flatMap(L => L.chapters.flatMap(c => c.lines)).join(' ');

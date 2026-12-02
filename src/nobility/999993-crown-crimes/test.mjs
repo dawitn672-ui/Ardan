@@ -27,7 +27,7 @@ export default {
   async ccAttempts(pg) {
     await pg.evaluate(SETUP);
     const r = await pg.evaluate(() => {
-      const out = { found: 0, tries: 0, verdicts: {}, why: [], hate: 0, executed: 0, guard: [], recs: 0 };
+      const out = { found: 0, tries: 0, verdicts: {}, why: [], hate: 0, alive: 0, executed: 0, guard: [], recs: 0 };
       for (let seed = 9940; seed < 9952; seed++) {
         const pc = __cc.life({ seed, status: 'noble' }); pc.skills.intrigue = 0; pc.skills.stealth = 0;
         const k = __cc.king(); __cc.traits(k, seed % 3 === 0 ? ['cruel'] : seed % 3 === 1 ? ['just'] : ['calm']);
@@ -37,7 +37,9 @@ export default {
         out.guard.push(A.CROWN.guardOf('POL-01'));
         if (rec.known) {
           out.found++; out.verdicts[rec.verdict] = (out.verdicts[rec.verdict] || 0) + 1; if (out.why.length < 4) out.why.push(rec.verdict + ': ' + rec.vwhy);
-          if (k.rel[pc.id] && k.rel[pc.id].op <= -100) out.hate++;
+          // H-193: a clumsy knife can still get through once in a dozen (seed 9942 under the 34 realms): a dead king hates no one, so only a survivor is held to the hate
+          if (k.alive) out.alive++;
+          if (k.alive && k.rel[pc.id] && k.rel[pc.id].op <= -100) out.hate++;
           const q = A.S.queue.find(x => x.ev === 'cc_scaffold');
           if (q) { A.S.queue.splice(A.S.queue.indexOf(q), 1); A.S.queue.unshift(q); A.eventView(q); A.eventChoose(2); if (!A.pc().alive) out.executed++; }
         }
@@ -51,9 +53,9 @@ export default {
       return out;
     });
     const t = r.table;
-    const ok = r.found >= 4 && r.hate === r.found && r.verdicts.death >= 1 && r.executed >= 1 && r.why.every(w => w.split(': ')[1] && w.split(': ')[1].length > 10) &&
+    const ok = r.found >= 4 && r.hate === r.alive && r.verdicts.death >= 1 && r.executed >= 1 && r.why.every(w => w.split(': ')[1] && w.split(': ')[1].length > 10) &&
       r.guard.every(g => g >= 1) && t.cruel === 'death' && t.forgivingLiked === 'mercy' && t.forgiving === 'prison' && t.greedy === 'fine' && t.calm === 'prison' && t.plain === 'death' && t.kin === 'exile' && t.prince === 'war';
-    return { ok, detail: `${r.found} of ${r.tries} attempts found out (all hated: ${r.hate === r.found}); verdicts ${JSON.stringify(r.verdicts)}, executed ${r.executed}; e.g. ${r.why.join(' | ')}; by nature: ${JSON.stringify(t)}` };
+    return { ok, detail: `${r.found} of ${r.tries} attempts found out (all survivors hated: ${r.hate === r.alive}); verdicts ${JSON.stringify(r.verdicts)}, executed ${r.executed}; e.g. ${r.why.join(' | ')}; by nature: ${JSON.stringify(t)}` };
   },
 
   // a murdered king is dead: the succession runs, the realm is shaken, the chronicle says so; once known, his kin hate
