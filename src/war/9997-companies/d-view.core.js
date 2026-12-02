@@ -218,6 +218,18 @@
       const want = [path[0], path[1]], bn = A.oobKids(path[1]).find(k => k.coB === M.b);
       if (!bn) return path;
       want.push(bn);
+      // H-193: a support battalion (sappers, medics...) has no companies in the tree: the path ends at the battalion, which is
+      // where its men and its captain are named (the release's five-deep path wandered to a spear battalion)
+      const isSupBn = !!(M.d.bs[M.b] && CO.isSup(M.d.bs[M.b].c));
+      if (isSupBn) {
+        const mark0 = new Set(want);
+        for (const x of path) if (!mark0.has(x)) { delete x.onPath; delete x.you; if (x.coLeader) x.leader = x.coLeader; }
+        for (const x of want) { delete x.you; if (x.coLeader) x.leader = x.coLeader; x.onPath = true; }
+        const lead = pc.mil.rank >= 2 && pc.mil.rank !== 3; bn.you = lead ? 'lead' : 'member';
+        if (lead) bn.leader = { name: A.fullName(pc, false), rank: pc.mil.rank, title: GD.MIL[pc.mil.rank].title, pid: pc.id, you: true };
+        path.length = 0; path.push(...want);
+        return path;
+      }
       if (path.length > 3) { const co = A.oobKids(bn).find(k => k.coC === M.i); if (co) want.push(co); }
       if (path.length > 4 && want.length === 4) { const sq = A.oobKids(want[3]); if (sq.length) want.push(sq[A.hash(pc.id + root.key + 4) % sq.length]); }
       if (want.length !== path.length) return path;

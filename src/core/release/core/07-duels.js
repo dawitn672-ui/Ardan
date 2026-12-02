@@ -2251,7 +2251,7 @@ const enlistNow = function (pc, merc, opts) {
   A.makeSquad(pc);
   const tname = GD.TROOPS[troop] ? GD.TROOPS[troop].name : "soldiers";
   A.log(
-    `You ${merc ? "sign the articles of " + company : "take the coin of " + r.name} and swear the oath. ${A.milTitle(pc)} among the ${tname.toLowerCase()} of ${unit}.`,
+    `You ${merc ? "sign the articles of " + company : "take the coin of " + (/^(?:Kingdom|Empire|Principality|Merchant Republic|Free City) of /.test(r.name) ? "the " : "") + r.name} and swear the oath. ${A.milTitle(pc)} among the ${tname.toLowerCase()} of ${unit}.`,
     "big",
   );
   const mates = pc.mil.squad.map(A.P).filter(Boolean);
