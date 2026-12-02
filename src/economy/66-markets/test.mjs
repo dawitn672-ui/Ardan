@@ -109,7 +109,10 @@ const TESTS = {
           out[sg ? 'siege' : 'open'] = Math.round(peak * 100) / 100;
           if (sg) out.news = (A.S.news || []).filter(x => /^Bread in/.test(x.t || '')).length;
         }
-        if (out.siege > 1 || seed >= 55 - (2 - rows.length)) rows.push(out);
+        // a pick whose own province grows what the town eats (Coldhaven, POL-08, seed 51 once the content is loaded: stock held
+        // at ×0.9 of the need all eight months, siege ×1.21 against ×1.2 open) cannot show a siege either; a later seed
+        // does: seeds 52, 53, 54 gave ×3.57, ×2.94 and ×2.87. The last seeds still go in whatever they show
+        if (out.siege > out.open * 1.2 || seed >= 55 - (2 - rows.length)) rows.push(out);
       }
       return rows;
     });
