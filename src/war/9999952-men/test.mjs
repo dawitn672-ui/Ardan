@@ -12,7 +12,7 @@ const SAVES = path.join(ROOT, 'tests', 'saves');
 // converter (it must name the fields an old save stores), feature notes (*.md), tests (this one names the word), the
 // archive, and the tools' historical records (bench reports, critique probes, the rename map).
 const WORD = new RegExp('\\ble' + 'v(y|ies|ied)\\b', 'i');
-const ALLOW = [/9999952-men\/a-convert\.core\.js$/, /test\.mjs$/, /\.md$/, /critique-probes\//, /bench\/reports\//, /rename-map\.json$/, /test-times\.json$/];
+const ALLOW = [/9999952-men\/a-convert\.core\.js$/, /test\.mjs$/, /\.md$/, /critique-probes\//, /bench\/reports\//, /rename-map\.json$/, /test-times\.json$/, /notion-sync\.manifest\.json$/];
 function files() {
   const out = [];
   const walk = d => {
