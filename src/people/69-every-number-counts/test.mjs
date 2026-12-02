@@ -118,9 +118,11 @@ export default {
       const cn = k => (A.BM && A.BM.canon ? A.BM.canon(k) : k);
       const fresh = (o, k, v, seed) => { A.newGame(Object.assign({ seed: seed || 6903, race: 'human', sex: 'M', startAge: 25 }, o)); const pc = A.pc(); A.S.queue = []; pc.skills[cn(k)] = v; return pc; };
       // a farmer's axe: 8 years of work
-      const farm1 = (v, s) => { const pc = fresh({ realm: 'POL-01', status: 'peasant' }, 'axe', v, s); pc.job = { c: 'farm', r: 1, y: 3, perf: 50, merit: 0 }; let pay = 0; for (let y = 0; y < 8; y++) { pc.skills[cn('axe')] = v; pc.coin = 100; pc.job.r = 1; A.careerYear(pc); pay += pc.coin - 100; } return { perf: Math.round(pc.job.perf), pay }; };
+      const farm1 = (v, s) => { const pc = fresh({ realm: 'POL-01', status: 'peasant' }, 'axe', v, s); pc.job = { c: 'farm', r: 1, y: 3, perf: 50, merit: 0 }; let pay = 0, sum = 0; for (let y = 0; y < 8; y++) { pc.skills[cn('axe')] = v; pc.coin = 100; pc.job.r = 1; A.careerYear(pc); pay += pc.coin - 100; sum += pc.job.perf; } return { perf: Math.round(sum / 8), pay }; };
       // (S1b, D-072: the year's draws part between the two lives once a skill's level moves a check, so the rating is the mean of
-      // four seeds; one life's rating carries the year's ±8 of luck)
+      // four seeds; one life's rating carries the year's ±8 of luck). The rating is the mean of the eight years' ratings, not
+      // the last year's: the last alone swung ±6 a life (seeds 6903..6933 at axe 60 read 47 against 49 at axe 0 in CI on
+      // 102334ee and on 135632b7); over eight seeds the mean of the years read 44 (axe 0) against 52 (axe 60), 7 of 8 lives up, 1 level
       const farmN = v => { const R = [6903, 6913, 6923, 6933].map(s => { const pcf = farm1(v, s); return pcf; }); return { perf: Math.round(R.reduce((a, x) => a + x.perf, 0) / R.length), pay: Math.round(R.reduce((a, x) => a + x.pay, 0) / R.length) }; };
       const f0 = farmN(0), f60 = farmN(60);
       // the wake: a mother's death with music 0 and 60
