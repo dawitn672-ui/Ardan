@@ -800,10 +800,12 @@
     if (!ring.length) return '';
     const rows = ring.map(x => {
       const t = A.P(x.id), m = ADV.mem(pc, x.id), loyal = theirOp(t, pc);
-      const rec = m && m.h ? `heeded ${m.k} of ${m.h}` : 'not yet heard';
+      // H-194: a counsellor you have not asked yet says nothing here (the page sat over its word budget, B5)
+      const rec = m && m.h ? ` · heeded ${m.k} of ${m.h}` : '';
       return `<div class="adv-person" title="${esc(ADV.whoTip(pc, x.id))}"><span class="adv-pn"><b>${esc(A.fullName(t, false))}</b> <span class="muted">${esc(ADV.roleName(x.role, t))}</span></span>` +
-        `<span class="adv-pw">wants ${esc(ADV.WANTS[x.w] ? ADV.WANTS[x.w].t : x.w)}</span>` +
-        `<span class="adv-pr tiny muted">${esc(ADV.knack(t, x.role))} · ${loyal >= 20 ? 'loyal' : loyal >= -10 ? 'cool' : 'hostile'} · ${esc(rec)}</span></div>`;
+        // H-194: two lines a person, not three: what they want and how they stand with you; their knack, fears and the
+        // whole record are in the note a tap opens (ADV.whoTip), so the face does not say them twice (B5's word budget)
+        `<span class="adv-pw">wants ${esc(ADV.WANTS[x.w] ? ADV.WANTS[x.w].t : x.w)} <span class="tiny muted">· ${loyal >= 20 ? 'loyal' : loyal >= -10 ? 'cool' : 'hostile'}${esc(rec)}</span></span></div>`;
     }).join('');
     return `<div class="card adv-card"><h3>${pc.ruler ? 'Your council' : 'Those whose counsel you hear'}</h3>${rows}</div>`;
   };

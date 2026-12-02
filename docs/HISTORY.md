@@ -4126,3 +4126,14 @@ same commit (s1Cost 1.019 ms against 1, scaleTiming, nyOneRedraw, d9OneMap on on
 runner, per ardan-integration §4; s1Cost was 1.052 before wave 1 and stays watched.
 Evidence (L-019's gate): the whole quick tier run locally on the merged trunk 9306c637 (four workers, 76 minutes): 974 of
 976 passed, the two failures being exactly bfYouAndSides and b5Budget, which pass on 0a343767's build.
+
+### H-194 addendum · 2026-12-02 · b5Budget read the clock; the council's rows are two lines
+b5Budget kept failing after the trim above: the same build read 270, 272 and 277 words. Root cause: `tools/lib/clutter.mjs`
+SETTLE counted 120 ms after a render, and a word counts only if nothing covers it then, so a toast or card still
+animating on a busy machine moved the count. SETTLE now runs every animation to its end before counting (an honest
+reading, no bar changed): the page then read 275 every time, truly over. Trimming words could not fix it (the budget
+counts the first screenful, so a shorter page pulls the next rows up: the phone went 150 to 155). The cure is density:
+each councillor's row is two lines, not three ("wants gold · cool", plus "heeded 2 of 3" once counsel was taken); the
+knack line repeated what the row's tap-note (`ADV.whoTip`) already says (`src/people/9999-advisors/advisors.core.js`).
+b5Budget, b5NoSideways, tapTargets44, uiSmoke and the ten advisor tests pass. Three fixes in a row on one test
+(CLAUDE.md): the trims were patching a design question; the page's density was the cause.

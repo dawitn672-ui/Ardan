@@ -68,4 +68,6 @@ export const PROBE = () => {
 };
 
 
-export const SETTLE = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => new Promise(r => setTimeout(r, 120))).then(() => new Promise(r => requestAnimationFrame(() => r())));
+// H-194: animations are run to their end before anything is counted, so a toast or a card still fading in on a busy
+// machine does not hide or show words by the clock (the same build read 270, 272 and 277 words before this)
+export const SETTLE = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => new Promise(r => setTimeout(r, 120))).then(() => { if (document.getAnimations) for (const a of document.getAnimations()) { try { a.finish(); } catch (e) { /* an endless animation cannot finish */ } } }).then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
