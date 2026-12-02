@@ -22,8 +22,9 @@ shows a gap. A skill that teaches a retired rule misleads every builder who read
 Before any brief, read `docs/LESSONS.md` (order 101). The rules it holds for briefs: **at most five heavy agents at once**, plus one light helper (Haiku or Sonnet) for system work, which takes precedence over
 game work (order 102 follow-up) (L-001; start more only as others land; builders commit in their worktree after each step so a usage stop loses
 nothing); **check every path with `ls`** before sending (L-006); **name the owner's own terms as fixed** (L-003);
-**skill writers get a worktree and branch too** (L-008). A brief holding more than about four build steps is two briefs (L-021). Long local runs go detached
-(`nohup ... > raw.txt &`), raw output to a file, filtered afterwards (L-021).
+**skill writers get a worktree and branch too** (L-008). A brief holding more than about four build steps is two briefs (L-021). Long local runs go through
+`scripts/run-shards.sh <repo> <build> <outdir>` as a tracked background job (resumable by shard; a detached process dies
+when the idle container is suspended), raw output to files, filtered afterwards (L-021).
 
 A builder knows only its brief. Each brief carries:
 

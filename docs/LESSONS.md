@@ -169,6 +169,9 @@ here before reporting success.
   commit` committed HISTORY.md with its conflict markers (caught by the next check, fixed before any push). (3) Stage
   2b's builder ran to 360K tokens: the brief held seven steps that were two jobs.
 - **Root cause:** commands chained for speed without a check between steps; a long job run where a cap can kill it.
-- **Rule now:** long runs go detached (`nohup ... > raw.txt &`) with raw output to a file, filtered afterwards; a merge
+- **Rule now:** long runs go through `.claude/skills/ardan-integration/scripts/run-shards.sh` (one shard at a time, each
+  shard's raw output to its own file, a finished shard skipped on a rerun) started as a harness-tracked background job,
+  never detached: a detached process dies when the idle container is suspended (seen twice: `up 0 min` at the hourly
+  check); a merge
   is committed only after `grep -c '^<<<<<<<\|^>>>>>>>'` reads 0 on every conflicted file, as its own step; a builder's
   brief that holds more than about four build steps is split into two briefs. Lives in: `ardan-integration` §1 and §2.
