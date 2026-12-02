@@ -39,6 +39,8 @@ a batch, runs both CI tiers and is cut as a version. A line is ticked with its c
 - [ ] **Orc leftovers** (fixer F1, H-190): `GD.RACE_LIST` still lists orc; `04-realms-and-war-years-a.js:1064`, `-b.js:1077-1080`, `18-event-view-a.js:2366`, the realm-blood test's regex. Retire with order 98 in wave 5.
 - [ ] **"the" before a realm-form name in running text** (fixer F4): only the oath line was fixed; sweep every call site with the cold-reader-naming audit in wave 5.
 - [ ] **The ruler's people page sits at its word budget** (H-194): 270 of 270 words at 1366 x 768; each councillor's line ("seldom right about the faith · cool · not yet heard") is the bulk. Declutter in wave 5 so the page has room.
+- [ ] **The final map's generator no longer reproduces `data/map/v6.json`** (fixer M1a, H-197): a full rerun of `tools/m1/v6-final.mjs` changes far more than the two divisions it fixed. Make the tool reproduce the committed data (or regenerate and re-lock with the tests), then put its `--check` in `tools/check.mjs` (L-010). Blocks the final map lock.
+- [ ] **Amberport, a merchant republic's capital, has no shore cell** on the locked map (fixer M2, H-200): give it a coast in the map data and re-lock.
 - [ ] Skills in the thousands: kinds and subkinds, level by training, quality by evolution, heredity or race, merging can raise rarity, family arts never merge and may reject, skill against use
 - [ ] Profiles of every notable person down to merchants and people of promise; noteworthy houses playable
 - [ ] Merchants from comfortable to richer than kings; markets deep enough for one to dominate (never a label)
