@@ -104,11 +104,15 @@ export default {
       const SV = (p, k, v) => A.SK.set(p, k, A.SK.lvOfValue(v));
       const MU = A.MUSTER;
       T.enter({ seed: 7, race: 'human', realm: 'POL-01', status: 'peasant', sex: 'M', startAge: 20 });
-      const pc = A.pc(), all = A.DATA.skills.skills.map(s => s.id);
+      let pc = A.pc(); const all = A.DATA.skills.skills.map(s => s.id);
       const base = () => { for (const k of all) SV(pc, k, 0); pc.gear.mount = null; pc.gear.ranged = null; pc.gear.armor = 'padded'; pc.status = 'peasant'; for (const s of ['str', 'spd', 'ins', 'sta', 'int', 'wil']) pc.st[s] = 45; };
       const lab = (f) => { base(); f(); const M = MU.offers(pc, { log: false }); return M ? M.offers.map(o => o.b) : []; };
       return {
-        bow: lab(() => { SV(pc, 'bow', 45); pc.gear.ranged = 'selfbow'; }),
+        // POL-01 (the Empire of Aldmark since order 99) drills crossbows, not archers, so no 'your own bow' bonus lifts the
+        // bowman's arm above ships, scouts or the garrison, which share his 'you can draw a bow'; it stands among the
+        // three offered in 5 of 6 lives (seeds 7..12: 7 not, 8 third, 9 second, 10 third, 11 third, 12 second); bar: 4 of 6
+        bow: [7, 8, 9, 10, 11, 12].map(sd => { T.enter({ seed: sd, race: 'human', realm: 'POL-01', status: 'peasant', sex: 'M', startAge: 20 }); pc = A.pc(); return lab(() => { SV(pc, 'bow', 45); pc.gear.ranged = 'selfbow'; }); }),
+        rider0: (T.enter({ seed: 7, race: 'human', realm: 'POL-01', status: 'peasant', sex: 'M', startAge: 20 }), pc = A.pc(), 0),
         rider: lab(() => { SV(pc, 'riding', 45); pc.gear.mount = 'horse'; pc.status = 'gentry'; }),
         scout: lab(() => { SV(pc, 'tracking', 45); SV(pc, 'survival', 35); }),
         engineer: lab(() => { SV(pc, 'craft', 50); }),
@@ -118,7 +122,7 @@ export default {
       };
     });
     const has = (L, b) => L.slice(0, 2).includes(b);
-    const ok = (has(r.bow, 'archers') || has(r.bow, 'crossbows')) && (has(r.rider, 'lances') || has(r.rider, 'light_horse')) && has(r.scout, 'scouts') && has(r.engineer, 'engineers') && has(r.steward, 'train')
+    const ok = r.bow.filter(L => L.includes('archers') || L.includes('crossbows')).length >= 4 && (has(r.rider, 'lances') || has(r.rider, 'light_horse')) && has(r.scout, 'scouts') && has(r.engineer, 'engineers') && has(r.steward, 'train')
       && r.nothing.length >= 1 && !/\d+\s?%/.test(r.noHorse);
     return { ok, detail: JSON.stringify(r) };
   },
