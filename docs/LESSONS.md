@@ -161,3 +161,14 @@ here before reporting success.
   only on zero failures, or with each remaining failure named in the commit message. A rule change (a race no longer
   playable, a word retired) also greps the tests and events for the old rule before merging. Lives in:
   `ardan-integration` §2 step 3.
+
+### L-021 · 2026-12-02 · A two-hour test run lost to a pipe; a merge committed with its markers
+- **What went wrong:** (1) the whole-tier run on the relationships merge was piped `| grep ... > file`; the run hit the
+  tool's two-hour cap, was killed, and grep, which writes at its end, left the file empty: two hours of results gone.
+  (2) On the map merge, `merge-records.mjs` said "resolve by hand" for one hunk, and the chained `&& git add -A && git
+  commit` committed HISTORY.md with its conflict markers (caught by the next check, fixed before any push). (3) Stage
+  2b's builder ran to 360K tokens: the brief held seven steps that were two jobs.
+- **Root cause:** commands chained for speed without a check between steps; a long job run where a cap can kill it.
+- **Rule now:** long runs go detached (`nohup ... > raw.txt &`) with raw output to a file, filtered afterwards; a merge
+  is committed only after `grep -c '^<<<<<<<\|^>>>>>>>'` reads 0 on every conflicted file, as its own step; a builder's
+  brief that holds more than about four build steps is split into two briefs. Lives in: `ardan-integration` §1 and §2.
