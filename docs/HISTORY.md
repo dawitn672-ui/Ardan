@@ -4070,3 +4070,15 @@ desert name pools (Emir and Sultan are given names) and in code (a regex in 28-e
 
 **Undo.** Revert the step's commits on `o99-realms`; old saves loaded since keep the new words (harmless: the rules only
 rename).
+
+### H-192 · 2026-12-02 · Wave 1 CI fixer F3: five economy and realm tests re-read after order 99's larger realms (branch `fix-w1-realms`)
+`freshRealmsValid`: not a split bug. A breakaway that starts at war calls its lords up, and a lord who sends coin for his
+men pays scutage into the crown's chest (`CM.apply`, 9999951-commands), so the parent's treasury read 24,000 over what the
+split shared out; the test now takes the muster's scutage out of the sum. `mtSiegeBread`: seed 51's Coldhaven is fed by its
+own province once the content is loaded, so no siege starves it; the pick that the siege cannot show is passed over like
+the one before it (the last seeds still go in whatever they show). `mtNoTownLoop`: one lucky trader (seed 905, ×4.11) moved
+a mean of four over 1.3; six lives, median at most 1.3 and no life above ×6 (eight measured, median 0.45). `mdLabs`: POL-01
+drills crossbows, not archers, so a bowman's arm stands among the three offers in 5 of 6 lives; bar 4 of 6. `lnWorkAndYear`
+(red before wave 1 too): the farmer's rating was the last year's draw, swinging ±6; now the mean of the eight years (7 of 8
+lives up with the axe at 60). No game code changed.
+**Undo.** Revert the five test commits on `fix-w1-realms`.
